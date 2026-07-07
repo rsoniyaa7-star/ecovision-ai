@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoVision AI - Community Environmental Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="url(#logo-grad)"/>
+        <path d="M12 3C7.03 3 3 7.03 3 12C3 14.24 3.82 16.29 5.17 17.86C6.72 15.68 9.2 14 12 14C14.8 14 17.28 15.68 18.83 17.86C20.18 16.29 21 14.24 21 12C21 7.03 16.97 3 12 3Z" fill="url(#logo-leaf)" opacity="0.3"/>
+        <defs>
+          <linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#06b6d4"/>
+            <stop offset="1" stop-color="#10b981"/>
+          </linearGradient>
+          <linearGradient id="logo-leaf" x1="12" y1="3" x2="12" y2="21" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#10b981"/>
+            <stop offset="1" stop-color="#047857"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <h1>EcoVision AI</h1>
+    </div>
+    
+    <nav class="nav-tabs">
+      <button class="nav-btn active" data-target="reporting-panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" />
+          <path d="M12 8V16M8 12H16" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Citizen Portal
+      </button>
+      <button class="nav-btn" data-target="dashboard-panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5zm10 0a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V5zM4 15a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4zm10 4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v0a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v0z" stroke-linecap="round"/>
+        </svg>
+        Authority Dashboard
+      </button>
+      <button class="nav-btn" data-target="analytics-panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 20V10M12 20V4M6 20V14" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Impact & Analytics
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <main>
+    
+    <!-- 1. CITIZEN REPORTING SECTION -->
+    <section id="reporting-panel" class="section-panel active">
+      <div class="reporting-grid">
+        
+        <!-- Left: Upload & Presets -->
+        <div class="uploader-container glass-card">
+          <div class="uploader-title">
+            <h2>Report Environmental Issue</h2>
+            <p>Upload a photo of garbage dumping, pollution, waste burning, or tree cutting to auto-analyze and report.</p>
+          </div>
+          
+          <div class="drop-area" id="drop-zone">
+            <input type="file" id="file-input" accept="image/*" style="display: none;">
+            <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+            </svg>
+            <p class="upload-text">Drag & Drop photo here or <span style="color: var(--accent-eco);">browse files</span></p>
+            <p class="upload-hint">Supports JPEG, PNG up to 10MB</p>
+          </div>
+          
+          <div class="preset-section">
+            <h3>Hackathon Demo Presets</h3>
+            <div class="presets-grid">
+              <div class="preset-card" data-preset="garbage">
+                <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&w=400&q=80" alt="Garbage Dumping" class="preset-img">
+                <div class="preset-label">Garbage Dumping</div>
+              </div>
+              <div class="preset-card" data-preset="water">
+                <img src="https://images.unsplash.com/photo-1618477462146-050d2767eac4?auto=format&fit=crop&w=400&q=80" alt="Water Pollution" class="preset-img">
+                <div class="preset-label">Water Pollution</div>
+              </div>
+              <div class="preset-card" data-preset="trees">
+                <img src="https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=400&q=80" alt="Tree Felling" class="preset-img">
+                <div class="preset-label">Tree Felling</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right: AI Vision & Submission Form -->
+        <div style="display: flex; flex-direction: column; gap: 2rem;">
+          
+          <!-- Holographic Scan Preview -->
+          <div class="glass-card" style="overflow: hidden;">
+            <div class="scanner-card" id="scanner-wrapper">
+              <!-- Default Placeholder State -->
+              <div id="scanner-placeholder" style="text-align: center; color: var(--text-muted); padding: 3rem;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width: 3.5rem; height: 3.5rem; margin: 0 auto 1rem;" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.5L20.5 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z" />
+                </svg>
+                <p style="font-weight: 600;">Awaiting Image Input</p>
+                <p style="font-size: 0.85rem; margin-top: 0.25rem;">Select a preset or upload an image to start simulated AI analysis.</p>
+              </div>
+              
+              <!-- Scan Visualizer -->
+              <img id="preview-image" src="" alt="Scan Preview" class="scanner-img" style="display: none;">
+              
+              <div class="scanner-overlay" id="scanner-overlay">
+                <div class="scan-line"></div>
+                <div class="scanner-grid"></div>
+              </div>
+            </div>
+            
+            <!-- AI Results panel -->
+            <div class="diagnostics-panel" id="diagnostics-panel" style="display: none;">
+              <div class="diagnostics-header">
+                <h3>
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 21l8.982-11.795m-8.982 5.093l2.85-2.222m-3.456 2.222L11 8.5m5.98 6.116L17 10l-8.983 11.795"></path>
+                  </svg>
+                  EcoVision AI Analyzer
+                </h3>
+                <span class="ai-badge" id="ai-status">Ready</span>
+              </div>
+              
+              <div class="diagnostic-results">
+                <div class="diagnostic-row">
+                  <span class="diag-label">Detected Issue</span>
+                  <span class="diag-value" id="res-classification">-</span>
+                </div>
+                <div class="diagnostic-row">
+                  <span class="diag-label">Confidence Score</span>
+                  <div class="diag-value" style="display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; width: 100%;">
+                    <span id="res-confidence" style="font-family: var(--font-mono); font-weight: 700;">-%</span>
+                    <div class="confidence-bar-container">
+                      <div class="confidence-bar" id="confidence-bar"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="diagnostic-row">
+                  <span class="diag-label">Estimated Severity</span>
+                  <span class="diag-value">
+                    <span class="severity-pill" id="res-severity">-</span>
+                  </span>
+                </div>
+                <div class="diagnostic-row">
+                  <span class="diag-label">Auto-detected Coordinates</span>
+                  <span class="diag-value" id="res-coords" style="font-family: var(--font-mono); font-size: 0.9rem;">-</span>
+                </div>
+                <div class="diagnostic-row">
+                  <span class="diag-label">Routing Authority</span>
+                  <span class="diag-value" id="res-authority" style="color: var(--accent-tech);">-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Submission Form -->
+          <div class="glass-card" style="padding: 1.5rem;">
+            <form class="report-form" id="reporting-form">
+              <div class="form-group">
+                <label for="report-desc">Citizen Remarks & Details</label>
+                <textarea id="report-desc" class="form-control" placeholder="Describe the severity, duration, or exact landmarks (e.g. Near Kalavasal Junction, behind the bus stand) to help cleanup teams..."></textarea>
+              </div>
+              
+              <button type="submit" class="btn-submit" id="btn-submit-report" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 1.2rem; height: 1.2rem;" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Submit Citizen Report
+              </button>
+            </form>
+          </div>
+          
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- 2. CENTRALIZED AUTHORITY DASHBOARD -->
+    <section id="dashboard-panel" class="section-panel">
+      <!-- Top Metrics -->
+      <div class="stats-grid">
+        <div class="glass-card stat-card eco">
+          <div class="stat-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-num" id="stat-total">0</span>
+            <span class="stat-lbl">Total Reports</span>
+          </div>
+        </div>
+        
+        <div class="glass-card stat-card alert">
+          <div class="stat-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-num" id="stat-pending">0</span>
+            <span class="stat-lbl">Pending Action</span>
+          </div>
+        </div>
+        
+        <div class="glass-card stat-card tech">
+          <div class="stat-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-num" id="stat-investigating">0</span>
+            <span class="stat-lbl">Investigating</span>
+          </div>
+        </div>
+        
+        <div class="glass-card stat-card warn">
+          <div class="stat-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-num" id="stat-resolved">0</span>
+            <span class="stat-lbl">Resolved Cases</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Dashboard Grid -->
+      <div class="dashboard-grid">
+        
+        <!-- Left: Map and Table Log -->
+        <div class="control-panel">
+          
+          <!-- Live Interactive Map -->
+          <div class="glass-card map-card">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 5.02944 7.02944 1 12 1C16.9706 1 21 5.02944 21 10Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Madurai Geo-Monitoring Hub
+            </h3>
+            
+            <div class="map-container" id="map-wrap">
+              <canvas id="map-canvas" class="mock-map-canvas"></canvas>
+              
+              <!-- Map Legend Overlay -->
+              <div class="map-legend">
+                <div class="legend-item">
+                  <div class="legend-color" style="background: var(--severity-low);"></div>
+                  <span>Low</span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-color" style="background: var(--severity-medium);"></div>
+                  <span>Medium</span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-color" style="background: var(--severity-high);"></div>
+                  <span>High</span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-color" style="background: var(--severity-critical);"></div>
+                  <span>Critical</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Reports Log Card -->
+          <div class="glass-card log-card">
+            <div class="log-header">
+              <h3>Real-Time Environmental Incident Logs</h3>
+              <div class="filters-wrapper">
+                <select id="filter-category" class="select-filter">
+                  <option value="all">All Categories</option>
+                  <option value="Garbage Dumping">Garbage Dumping</option>
+                  <option value="Water Pollution">Water Pollution</option>
+                  <option value="Tree Felling">Tree Felling</option>
+                </select>
+                
+                <select id="filter-status" class="select-filter">
+                  <option value="all">All Statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Investigating">Investigating</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="reports-table-container">
+              <table class="reports-table">
+                <thead>
+                  <tr>
+                    <th>Report ID</th>
+                    <th>Issue Detected</th>
+                    <th>Region (Madurai)</th>
+                    <th>Severity</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="reports-table-body">
+                  <!-- JS inserts rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+        </div>
+        
+        <!-- Right: Detail Panel Drawer -->
+        <div>
+          <div class="glass-card detail-card" id="detail-panel">
+            <div class="detail-placeholder" id="detail-placeholder">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path>
+              </svg>
+              <h3>No Report Selected</h3>
+              <p>Select any reported incident from the map or table log to initiate investigation, view AI confidence scores, and update case statuses.</p>
+            </div>
+            
+            <!-- Detail Panel Content -->
+            <div id="detail-content" style="display: none; flex-direction: column; gap: 1.25rem;">
+              <div class="detail-header">
+                <div class="detail-title">
+                  <h3 id="det-classification">-</h3>
+                  <span class="detail-id" id="det-id">-</span>
+                </div>
+                <span class="status-badge" id="det-status">-</span>
+              </div>
+              
+              <div class="detail-image-wrapper">
+                <img src="" alt="Incident" id="det-image" class="detail-image">
+              </div>
+              
+              <div class="detail-meta-grid">
+                <div class="meta-box">
+                  <span class="meta-label">Severity Level</span>
+                  <span class="meta-value" id="det-severity">-</span>
+                </div>
+                <div class="meta-box">
+                  <span class="meta-label">AI Confidence</span>
+                  <span class="meta-value" id="det-confidence" style="font-family: var(--font-mono);">-</span>
+                </div>
+                <div class="meta-box">
+                  <span class="meta-label">Location Coords</span>
+                  <span class="meta-value" id="det-coords" style="font-family: var(--font-mono); font-size: 0.85rem;">-</span>
+                </div>
+                <div class="meta-box">
+                  <span class="meta-label">Routing Office</span>
+                  <span class="meta-value" id="det-authority" style="color: var(--accent-tech);">-</span>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <span class="meta-label">Incident Description</span>
+                <p class="detail-desc" id="det-desc">-</p>
+              </div>
+              
+              <hr style="border: 0; border-top: 1px solid var(--border);">
+              
+              <div class="form-group">
+                <span class="meta-label">Action Log / History</span>
+                <div class="action-timeline" id="det-timeline">
+                  <!-- Timeline events -->
+                </div>
+              </div>
+              
+              <div class="authority-actions">
+                <h4>Dispatcher Action Panel</h4>
+                <div class="action-row">
+                  <button class="btn-action investigate" id="btn-action-investigate">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 0.9rem; height: 0.9rem;" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    Dispatch Inspector
+                  </button>
+                  <button class="btn-action resolve" id="btn-action-resolve">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 0.9rem; height: 0.9rem;" xmlns="http://www.w3.org/2000/svg">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    Resolve Case
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- 3. ANALYTICS & IMPACT SECTION -->
+    <section id="analytics-panel" class="section-panel">
+      <div class="analytics-grid">
+        
+        <!-- Reports by Category Chart -->
+        <div class="glass-card chart-card">
+          <h3>
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.003 9.003 0 1020.945 13H11V3.055z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
+            </svg>
+            Incidents Reported by Category
+          </h3>
+          
+          <div class="chart-container" id="category-chart">
+            <div class="chart-bar-col">
+              <div class="chart-bar" style="height: 0%;" id="chart-bar-garbage">
+                <span class="chart-bar-val" id="chart-val-garbage">0</span>
+              </div>
+              <span class="chart-bar-lbl">Garbage</span>
+            </div>
+            
+            <div class="chart-bar-col">
+              <div class="chart-bar chart-bar-tech" style="height: 0%;" id="chart-bar-water">
+                <span class="chart-bar-val" id="chart-val-water">0</span>
+              </div>
+              <span class="chart-bar-lbl">Water Poll.</span>
+            </div>
+            
+            <div class="chart-bar-col">
+              <div class="chart-bar" style="height: 0%;" id="chart-bar-trees">
+                <span class="chart-bar-val" id="chart-val-trees">0</span>
+              </div>
+              <span class="chart-bar-lbl">Tree Felling</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Resolution Performance Chart -->
+        <div class="glass-card chart-card">
+          <h3>
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"></path>
+            </svg>
+            Case Resolution Status
+          </h3>
+          
+          <div class="chart-container" id="status-chart">
+            <div class="chart-bar-col">
+              <div class="chart-bar" style="height: 0%; background: var(--severity-high);" id="chart-bar-pending">
+                <span class="chart-bar-val" id="chart-val-pending">0</span>
+              </div>
+              <span class="chart-bar-lbl">Pending</span>
+            </div>
+            
+            <div class="chart-bar-col">
+              <div class="chart-bar chart-bar-tech" style="height: 0%;" id="chart-bar-investigating">
+                <span class="chart-bar-val" id="chart-val-investigating">0</span>
+              </div>
+              <span class="chart-bar-lbl">Active</span>
+            </div>
+            
+            <div class="chart-bar-col">
+              <div class="chart-bar" style="height: 0%; background: var(--accent-eco);" id="chart-bar-resolved">
+                <span class="chart-bar-val" id="chart-val-resolved">0</span>
+              </div>
+              <span class="chart-bar-lbl">Resolved</span>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+      
+      <!-- Community Leadership -->
+      <div class="glass-card" style="padding: 1.5rem;">
+        <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.5.4-2.5.9s1.145.9 2.5.9 2.5-.4 2.5-.9-1.145-.9-2.5-.9zm0 0v1.5m0-1.5c.3 0 .6-.03.9-.075M12 9.75c-1.355 0-2.5.4-2.5.9s1.145.9 2.5.9 2.5-.4 2.5-.9-1.145-.9-2.5-.9zm0 0v1.5m0-1.5c.3 0 .6-.03.9-.075M12 11.25c-1.355 0-2.5.4-2.5.9s1.145.9 2.5.9 2.5-.4 2.5-.9-1.145-.9-2.5-.9zm0 0v1.5m0-1.5c.3 0 .6-.03.9-.075M12 12.75c-1.355 0-2.5.4-2.5.9s1.145.9 2.5.9 2.5-.4 2.5-.9-1.145-.9-2.5-.9zm0 0v1.5m0-1.5c.3 0 .6-.03.9-.075M12 14.25c-1.355 0-2.5.4-2.5.9s1.145.9 2.5.9 2.5-.4 2.5-.9-1.145-.9-2.5-.9zm0 0v1.5m0-1.5c.3 0 .6-.03.9-.075M12 15.75c-1.355 0-2.5.4-2.5.9s1.145.9 2.5.9 2.5-.4 2.5-.9-1.145-.9-2.5-.9zm0 0v1.5m0-1.5c.3 0 .6-.03.9-.075M12 17.25c-1.355 0-2.5.4-2.5.9s1.145.9 2.5.9 2.5-.4 2.5-.9-1.145-.9-2.5-.9zm0 0v1.5M12 18.75c-1.355 0-2.5.4-2.5.9s1.145.9 2.5.9 2.5-.4 2.5-.9-1.145-.9-2.5-.9zm0 0v1.5M12 20.25c-1.355 0-2.5.4-2.5.9s1.145.9 2.5.9 2.5-.4 2.5-.9-1.145-.9-2.5-.9zm0 0v1.5"></path>
+          </svg>
+          Eco-Guardian Leaderboard
+        </h3>
+        
+        <div class="impact-leaderboard">
+          <div class="leader-row">
+            <span class="leader-rank">01</span>
+            <div class="leader-avatar">AN</div>
+            <div class="leader-info">
+              <span class="leader-name">Anand Kumar</span>
+              <span class="leader-desc">Madurai North District</span>
+            </div>
+            <span class="leader-points">740 pts</span>
+          </div>
+          <div class="leader-row">
+            <span class="leader-rank">02</span>
+            <div class="leader-avatar">MA</div>
+            <div class="leader-info">
+              <span class="leader-name">Meenakshi Alagar</span>
+              <span class="leader-desc">Anna Nagar Area</span>
+            </div>
+            <span class="leader-points">510 pts</span>
+          </div>
+          <div class="leader-row">
+            <span class="leader-rank">03</span>
+            <div class="leader-avatar">SE</div>
+            <div class="leader-info">
+              <span class="leader-name">Selvam R.</span>
+              <span class="leader-desc">Sellur Reclamation</span>
+            </div>
+            <span class="leader-points">420 pts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Notification Toast Container -->
+  <div class="toast-container" id="toast-wrapper"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
